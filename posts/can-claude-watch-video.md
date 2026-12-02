@@ -14,6 +14,10 @@ keywords:
 - can Claude watch videos on YouTube
 - can Claude watch videos and summarize
 - can Claude watch videos I upload
+- can Claude watch videos and take notes
+- can Claude watch videos now
+- Claude video timestamps
+- Claude long video analysis
 pillar: Agentic ops & leverage
 faq:
 - q: Can Claude analyze a video file directly?
@@ -27,7 +31,7 @@ faq:
 hero_image: images/can-claude-watch-video/hero.webp
 hero_image_alt: Red and black camera lens with a visible aperture on a dark background
 source_draft: 2026-07-08-can-claude-watch-video
-updated: '2026-11-02'
+updated: '2026-12-02'
 ---
 ## Can Claude watch video?
 
@@ -51,7 +55,7 @@ Treat those figures as the developer's example, not an independent benchmark or 
 
 ## Can Claude watch video files or animated GIFs I upload?
 
-Video files are not a listed Claude chat input, and an animated GIF is not a reliable substitute. Anthropic's [vision documentation](https://platform.claude.com/docs/en/build-with-claude/vision) says animations are unsupported and only the first frame is used.
+Video files are not a listed Claude chat input, and changing the file extension is not a video-analysis workflow. Anthropic's [vision documentation](https://platform.claude.com/docs/en/build-with-claude/vision) describes sending images; this article relies on labeled still frames, not on treating an uploaded animation as a complete recording.
 
 Use labeled still images instead. The same documentation supports multiple images in a request and recommends short labels so you can refer to them. For video review, add the original timestamp to each label: “Frame 4, source time 00:01:12.” Keep the transcript separate and label it as speech, not visual evidence.
 
@@ -65,22 +69,28 @@ The project's README documents URL input and a local viewer for checking what wa
 
 If all you need is a speaker's outline, captions may be sufficient. Say explicitly that the result is based on the transcript. If you need to know what changed in a spreadsheet, what appeared on screen, or whether a step actually happened, include frames from that interval. “The speaker said the invoice was sent” and “the interface showed a sent confirmation” are different claims.
 
-## When would a business use Claude to inspect video?
+## Can Claude watch videos and take notes?
 
-A business should use Claude to inspect video when the video contains work evidence that would otherwise be slow to review manually. Think of recordings that show a process, a customer interaction, a product walkthrough, or an ad structure.
+Claude can draft notes from a transcript and supplied frames; those notes should identify which evidence supports each action item. They are not a record of everything that happened in the original footage.
 
-The best early use cases are not cinematic. They are operational:
+For an SOP recording, ask for the action, its source timestamp, and any decision the employee made without explaining the rule. For a sales call, separate a customer's request from a commitment your colleague actually made. For an agent run, distinguish a visible click from a confirmed result in the destination system.
 
-- A Loom showing how an employee handles a recurring admin task
-- A screen recording of a bug or broken checkout flow
-- A short sales-call clip where the team wants objections and follow-up items
-- A competitor's public landing-page walkthrough or ad, reviewed for structure
-- A training video that needs to become a checklist or SOP
-- A recorded agent run that needs a human-readable receipt
+Use a small review record:
 
-This connects directly to agentic operations. A useful agent should not only say "done." It should leave evidence. Pair a recording of its work with timestamped inspection and the human reviewer can compare the claimed result with the visible sequence. A recording still does not prove that a database saved a change; check the actual destination when that matters.
+- **Observation:** what the frame shows or transcript says, with its timestamp.
+- **Proposed next step:** the action suggested by that evidence.
+- **Owner:** the named person, or “unassigned” if nobody was identified.
+- **Uncertainty:** what needs checking before the note becomes an instruction.
 
-That does not remove the human. It gives the human a better starting point. Instead of rewatching a ten-minute screen recording from scratch, the operator can review key frames, transcript excerpts, and the model's proposed summary.
+For example, “the speaker says the estimate was sent at 02:14” supports a spoken claim. It does not establish delivery. Check the sent record before marking the follow-up complete. This is an illustrative review method, not a result from a tested customer workflow.
+
+## How do you handle long videos or small text on screen?
+
+Extract the interval relevant to your decision and keep enough image detail to read it. Sending more frames is not helpful if the crucial spreadsheet cell is illegible.
+
+The current [project README](https://github.com/HUANGCHIHHUNGLeo/claude-real-video) documents `--from 28:00 --to 43:00` for selecting an interval while preserving original source timestamps. It also suggests `--frame-width 1600` for small text in screen recordings. These are documented options, not commands independently tested for this article.
+
+Before uploading, open the extracted images yourself. Can you read the error message, customer request, or selected option? If not, crop the relevant area or extract a clearer frame. If contact sheets make labels too small, supply the relevant still separately. Narrowing the recording reduces review work, but can remove an earlier exception or later correction; retain access to the source.
 
 ## How should you use Claude with video without fooling yourself?
 
